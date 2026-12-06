@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samuel Paone · Software Engineer</title>
+  <meta name="description" content="Samuel Paone: backend software engineer. Projects including Athletele, BookBeater, an FPGA blackjack game and a pool Elo leaderboard.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-name">Samuel Paone</a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- INTRO -->
+    <section class="intro container">
+      <div class="avatar"><img src="assets/img/avatar.jpg" alt="Samuel Paone"></div>
+      <div class="intro-text">
+      <h1>Hi, I'm Samuel.</h1>
+      <p class="lede">
+        I build software I'd actually want to use, from backend services to hardware, mostly for sports fans. Take a look!
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="#projects">See my projects ↓</a>
+        <a class="btn" href="mailto:sampaone22@gmail.com">Email</a>
+      </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section id="experience" class="work container">
+      <h2 class="section-label">Experience</h2>
+      <ol class="path">
+        <li class="stop">
+          <span class="dot"></span>
+          <span class="t-date">2022 – 2026</span>
+          <h3>B.S. Computer Engineering</h3>
+          <p class="company uiuc">University of Illinois Urbana-Champaign</p>
+        </li>
+        <li class="stop">
+          <span class="dot"></span>
+          <span class="t-date">Summer 2024</span>
+          <h3>Software Engineering Intern</h3>
+          <p class="company nyl">New York Life</p>
+        </li>
+        <li class="stop">
+          <span class="dot"></span>
+          <span class="t-date">Summer 2025</span>
+          <h3>Software Engineering Intern</h3>
+          <p class="company geico">GEICO</p>
+        </li>
+        <li class="stop current">
+          <span class="dot"></span>
+          <span class="t-date">Jul 2026 – now</span>
+          <h3>Software Engineer</h3>
+          <p class="company geico">GEICO</p>
+        </li>
+      </ol>
+    </section>
+
+    <div id="projects" class="container projects-label"><h2>Projects</h2></div>
+
+    <!-- ATHLETELE -->
+    <article class="project container">
+      <div class="project-head">
+        <p class="kicker">Real-time systems · 40,000 players in its peak month</p>
+        <h2>Athletele</h2>
+        <p class="summary">A daily sports trivia game: guess the mystery athlete from their career stat line. It covers the NBA, NFL, MLB and NHL, with real-time multiplayer.</p>
+        <div class="project-links">
+          <a href="https://athletele.com" target="_blank" rel="noopener">Play it ↗</a>
+          <a href="https://github.com/spaone3/athletele" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="stage">
+        <img class="zoomable wide" src="assets/img/athletele-desktop.jpg" alt="Athletele on desktop: a mystery NBA player's season-by-season stat table with the team column hidden" loading="lazy">
+        <img class="zoomable" src="assets/img/athletele-mobile.jpg" alt="Athletele on mobile: 3,007 players played the daily puzzle" loading="lazy">
+      </div>
+      <div class="project-body">
+        <ul>
+          <li><strong>Multiplayer with no game server:</strong> lobbies run over Ably pub/sub, with client-side host election, duplicate-message handling and Redis-backed rejoin after a reload.</li>
+          <li><strong>Data pipelines:</strong> Python scrapers covering 43,000+ players across four sports. I found and fixed a silent data-loss bug that had dropped ~4,000 NHL player-seasons.</li>
+          <li><strong>Performance:</strong> cut Vercel bandwidth ~85% with on-demand dataset loading and in-flight request deduplication.</li>
+          <li><strong>Traffic:</strong> averages ~5,000 players a month, and peaked at 40,000 in a single month and 3,000–4,000 in a single day.</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>Node.js</span><span>Python</span><span>Redis</span><span>Ably</span><span>Vercel</span></div>
+      </div>
+    </article>
+
+    <!-- BOOKBEATER -->
+    <article class="project container">
+      <div class="project-head">
+        <p class="kicker">Backend · Data pipelines</p>
+        <h2>BookBeater</h2>
+        <p class="summary">A sports-odds analytics platform that pulls live lines from about 12 sportsbooks and flags +EV, arbitrage and middle opportunities in real time.</p>
+      </div>
+      <div class="stage stage-diagram" aria-label="BookBeater architecture">
+        <div class="flow">
+          <div class="node"><b>~12 sportsbooks</b><span>live odds</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>Python ingestion</b><span>async · normalize</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>PostgreSQL</b><span>Amazon RDS · history</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>Opportunity engine</b><span>+EV · arb · middles</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><b>Next.js app</b><span>live via SSE</span></div>
+        </div>
+        <p class="flow-caption">Runs in Docker on AWS EC2, deployed by GitHub Actions → ECR, monitored with CloudWatch</p>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li><strong>Ingestion:</strong> async Python services normalize odds from every book into one schema and store indexed historical snapshots.</li>
+          <li><strong>Algorithms:</strong> convert prices to implied probabilities and compare across markets to find expected-value, arbitrage and middle bets.</li>
+          <li><strong>Product:</strong> Next.js + Prisma app with live updates over Server-Sent Events, NextAuth login and Stripe subscriptions.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>AWS</span><span>Docker</span><span>Next.js</span><span>Prisma</span><span>Stripe</span></div>
+      </div>
+    </article>
+
+    <!-- FPGA BLACKJACK -->
+    <article class="project container">
+      <div class="project-head">
+        <p class="kicker">Hardware · SystemVerilog</p>
+        <h2>FPGA Blackjack</h2>
+        <p class="summary">A playable blackjack table written in SystemVerilog on a Xilinx Spartan-7 FPGA. The game logic, card dealing and graphics are all custom hardware, drawn live to a monitor over HDMI.</p>
+        <div class="project-links">
+          <a href="https://github.com/spaone3/385final" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="stage">
+        <figure class="media">
+          <video class="tall" src="assets/blackjack_fpga.mp4#t=20" controls preload="metadata" playsinline></video>
+          <figcaption>3-minute gameplay demo</figcaption>
+        </figure>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li><strong>Game engine as a state machine:</strong> a ~40-state FSM runs the whole hand: dealing, hit, stand, double down, split and surrender, the dealer's play (dealer hits soft 17), soft and hard aces, and blackjack, bust, push and win payouts, with chip and bet tracking.</li>
+          <li><strong>Graphics pipeline:</strong> a 640×480 VGA timing controller feeds a VGA-to-HDMI encoder, and card sprites are read from on-chip ROMs through color palettes as each pixel is drawn.</li>
+          <li><strong>Randomness in hardware:</strong> an LFSR-based pseudo-random generator draws cards from a 52-card deck.</li>
+          <li><strong>Controls:</strong> keyboard commands for every action (bet, hit, stand, double, split, surrender, add or remove chips), with scores and chip count also shown on the board's 7-segment displays.</li>
+          <li>Designed and debugged by hand in simulation and on the board, with no AI tools.</li>
+        </ul>
+        <div class="tags"><span>SystemVerilog</span><span>Xilinx Vivado</span><span>Spartan-7 FPGA</span><span>HDMI / VGA</span></div>
+      </div>
+    </article>
+
+    <!-- POOL LEADERBOARD -->
+    <article class="project container">
+      <div class="project-head">
+        <p class="kicker">Full-stack · Used daily</p>
+        <h2>Pool Leaderboard</h2>
+        <p class="summary">A live Elo leaderboard for the pool tables in my fraternity house, shown on the house TVs and later set up for other fraternities on campus.</p>
+        <div class="project-links">
+          <a href="https://github.com/spaone3/poollb_public" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="stage">
+        <img class="zoomable" src="assets/img/pool-leaderboard.jpg" alt="Pool leaderboard ranked by Elo rating" loading="lazy">
+        <img class="zoomable" src="assets/img/pool-profile.jpg" alt="Player profile with rating, record and match history" loading="lazy">
+        <video class="tall" src="assets/pool_lb_walkthrough.mp4#t=0.5" controls preload="metadata" playsinline muted></video>
+      </div>
+      <div class="project-body">
+        <ul>
+          <li>Players submit results for singles or doubles matches, and an Elo rating system (the same model chess uses) updates everyone's rating.</li>
+          <li>Player profiles show rating, win–loss record and full match history.</li>
+          <li>Built with Node.js, Express and MongoDB, with server-rendered EJS views for always-on TV displays.</li>
+        </ul>
+        <div class="tags"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>EJS</span></div>
+      </div>
+    </article>
+
+    <!-- ABOUT -->
+    <section id="about" class="about container">
+      <h2 class="section-label">About</h2>
+      <p>
+        I grew up in New Jersey and studied Computer Engineering at the University of Illinois
+        Urbana-Champaign. I've been into computers for as long as I can remember, and I'm happiest
+        on problems that challenge me. I'm also a big sports fan, which is where most of my side projects come from.
+      </p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© <span id="year"></span> Samuel Paone</span>
+    <a href="mailto:sampaone22@gmail.com">sampaone22@gmail.com</a>
+  </footer>
+
+  <!-- Image lightbox -->
+  <div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (dark by default, choice remembered)
+    const root = document.documentElement, toggle = document.getElementById('theme-toggle');
+    const paint = () => { toggle.textContent = root.dataset.theme === 'dark' ? '☀' : '☾'; };
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      paint();
+    });
+    paint();
+    const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+    document.querySelectorAll('.zoomable').forEach(img => img.addEventListener('click', () => {
+      lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false;
+    }));
+    lb.addEventListener('click', () => lb.hidden = true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+  </script>
+</body>
+</html>
