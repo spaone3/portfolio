@@ -223,9 +223,9 @@ li::marker { color: var(--muted); }
   .stop { padding-top: 0; }
   .dot { left: -30px; top: 4px; }
 }
-.projects-label { padding-top: 24px; padding-bottom: 8px; border-top: 1px solid var(--line); }
-.projects-label h2 { font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; padding-top: 48px; padding-bottom: 32px; }
-@media (max-width: 600px) { .projects-label h2 { font-size: 34px; padding-top: 32px; padding-bottom: 24px; } }
+.projects-label { padding-top: 32px; padding-bottom: 8px; border-top: 1px solid var(--line); }
+.projects-label h2 { font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; padding-top: 0; padding-bottom: 32px; }
+@media (max-width: 600px) { .projects-label { padding-top: 24px; } .projects-label h2 { font-size: 34px; padding-top: 0; padding-bottom: 24px; } }
 .projects-label + .project { border-top: none; padding-top: 0; }
 .timeline .company { display: block; margin-top: 0; font-size: 15px; }
 @media (max-width: 900px) { .jobs { grid-template-columns: 1fr; } }
